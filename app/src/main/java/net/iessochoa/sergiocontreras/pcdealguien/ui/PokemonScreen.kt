@@ -31,7 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import coil.compose.AsyncImage
+import coil3.compose.AsyncImage
 import net.iessochoa.sergiocontreras.pcdealguien.data.PokemonSpecies
 import net.iessochoa.sergiocontreras.pcdealguien.ui.components.DynamicSelectTextField
 import net.iessochoa.sergiocontreras.pcdealguien.ui.theme.PCdeAlguienTheme

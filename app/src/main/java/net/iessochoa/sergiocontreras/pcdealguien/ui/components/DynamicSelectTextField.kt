@@ -2,12 +2,11 @@ package net.iessochoa.sergiocontreras.pcdealguien.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,7 +15,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DynamicSelectTextField(
     selectedValue: String,
@@ -29,36 +27,36 @@ fun DynamicSelectTextField(
 
     ExposedDropdownMenuBox(
         expanded = expanded,
-        onExpandedChange = { expanded = !expanded },
+        onExpandedChange = { expanded = it }, // El componente ya nos da el valor nuevo
         modifier = modifier
     ) {
         OutlinedTextField(
-            readOnly = true, // El campo de texto no se edita directamente
             value = selectedValue,
             onValueChange = {}, // Vacío porque es readOnly
-            label = { Text(text = label) },
+            readOnly = true,    // El campo de texto no se edita directamente
+            label = { Text(label) },
             trailingIcon = {
                 // Icono que indica si el menú está desplegado o no
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             },
-            colors = OutlinedTextFieldDefaults.colors(), // Colores por defecto
             modifier = Modifier
-                .menuAnchor(MenuAnchorType.PrimaryEditable, true) // Ancla el menú al TextField
+                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable) // Ancla el menú al campo
                 .fillMaxWidth()
         )
         // El menú desplegable en sí
         ExposedDropdownMenu(
             expanded = expanded,
-            onDismissRequest = { expanded = false } // Acción al cerrar el menú
+            onDismissRequest = { expanded = false } // Al pulsar fuera, se cierra
         ) {
-            // Itera sobre las opciones para crear cada item del menú
-            options.forEach { option: String ->
+            // Un item del menú por cada opción
+            options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(text = option) },
+                    text = { Text(option) },
                     onClick = {
-                        expanded = false // Cierra el menú
-                        onValueChangedEvent(option) // Llama al callback con la opción seleccionada
-                    }
+                        onValueChangedEvent(option) // Avisa de la opción elegida
+                        expanded = false            // Cierra el menú
+                    },
+                    contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
                 )
             }
         }
