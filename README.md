@@ -11,8 +11,8 @@ El nombre rinde homenaje a los juegos originales de **Pokémon Rojo y Azul**. An
 El objetivo principal es familiarizarse con la librería **Retrofit** para llamadas de red y **Coil** para la carga de imágenes, integrándolo todo en una interfaz moderna con **Jetpack Compose**.
 
 La app permite:
-1.  Seleccionar una **Generación** de Pokémon (Kanto, Johto, Hoenn...).
-2.  Consultar la **PokeApi** para obtener la lista de especies.
+1.  Consultar la **PokeApi** para obtener la lista de **Generaciones** de Pokémon (Kanto, Johto, Hoenn...) y elegir una en el selector.
+2.  Consultar la **PokeApi** para obtener la lista de especies de la generación elegida.
 3.  Mostrar los resultados en una rejilla (`LazyVerticalGrid`) con su imagen y nombre.
 
 ## 🛠️ Tech Stack & Librerías
@@ -39,13 +39,19 @@ El código sigue una estructura limpia para facilitar el mantenimiento:
 
 ```text
 net.iessochoa.sergiocontreras.pcdealguien
-├── data/                          # Capa de Datos
+├── network/                       # Capa de Red
 │   ├── PokeApiService.kt          # Interfaz Retrofit (endpoints de PokeApi)
 │   ├── RetrofitClient.kt          # Configuración de Retrofit (BASE_URL, builder)
-│   └── PokemonModels.kt           # Data classes (modelos de respuesta API)
+│   └── PokeApiDtos.kt             # DTOs del JSON de la API + mapper a modelo de dominio
+├── model/                         # Modelos de dominio (lo que usa la UI, ya dados)
+│   ├── Pokemon.kt                 # Nombre + URL de la imagen
+│   └── Generation.kt              # Generación seleccionable (id + nombre)
+├── data/                          # Capa de Datos
+│   └── PokemonRepository.kt       # Trae generaciones y pokemon de la API y mapea DTO -> dominio
 ├── ui/                            # Capa de UI (Presentación)
 │   ├── components/
-│   │   └── DynamicSelectTextField.kt  # Menú desplegable para elegir la generación
+│   │   ├── DynamicSelectTextField.kt  # Menú desplegable para elegir la generación
+│   │   └── PokemonCard.kt             # Tarjeta con imagen y nombre de un Pokémon
 │   ├── theme/                     # Tema Material 3 (Color, Theme, Type)
 │   ├── PokemonScreen.kt           # Composable principal con la UI
 │   ├── PokemonViewModel.kt        # Lógica de negocio y llamadas asíncronas

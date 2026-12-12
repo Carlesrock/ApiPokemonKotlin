@@ -32,8 +32,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.AsyncImage
-import net.iessochoa.sergiocontreras.pcdealguien.data.PokemonSpecies
+import net.iessochoa.sergiocontreras.pcdealguien.model.Generation
 import net.iessochoa.sergiocontreras.pcdealguien.ui.components.DynamicSelectTextField
+import net.iessochoa.sergiocontreras.pcdealguien.ui.components.PokemonCard
 import net.iessochoa.sergiocontreras.pcdealguien.ui.theme.PCdeAlguienTheme
 import net.iessochoa.sergiocontreras.pcdealguien.ui.theme.Typography
 
@@ -42,12 +43,13 @@ fun PokemonScreen(viewModel: PokemonViewModel = viewModel(), modifier: Modifier 
     // Observamos el estado del ViewModel
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    // TODO 7: cuando la rejilla use una sealed interface, este acceso se sustituye por un `when (uiState.pokemon)`
     val pokemonList = uiState.pokemonList
 
     // Variables para el Dropdown (UI ya resuelta)
-    var expanded by remember { mutableStateOf(false) }
-    var selectedGen by remember { mutableStateOf(1) }
-    val generations = (1..8).toList() // 8 Generaciones
+    // Las generaciones NO están fijas: llegan de la API a través del ViewModel (TODO 6a)
+    val generations = uiState.generations
+    var selectedGen by remember { mutableStateOf<Generation?>(null) }
 
     Column(
         modifier = modifier.fillMaxSize().padding(16.dp),
@@ -58,12 +60,13 @@ fun PokemonScreen(viewModel: PokemonViewModel = viewModel(), modifier: Modifier 
         Spacer(modifier = Modifier.height(16.dp))
 
         // --- SELECTOR DE GENERACIÓN (Ya implementado) ---
+        // Muestra las generaciones que haya en uiState (vacío hasta que lleguen de la API)
         DynamicSelectTextField(
-            selectedValue = selectedGen.toString(),
-            options = generations.map { it.toString() },
+            selectedValue = selectedGen?.name ?: "",
+            options = generations.map { it.name },
             label = "Generación",
-            onValueChangedEvent = {
-                selectedGen = it.toInt()
+            onValueChangedEvent = { name ->
+                selectedGen = generations.first { it.name == name }
             }
         )
 
@@ -73,9 +76,10 @@ fun PokemonScreen(viewModel: PokemonViewModel = viewModel(), modifier: Modifier 
         // --- BOTÓN DE BÚSQUEDA ---
         Button(
             onClick = {
-                // Llama al ViewModel
-                viewModel.fetchPokemonByGeneration(selectedGen)
+                // Llama al ViewModel con el id de la generación elegida
+                selectedGen?.let { viewModel.fetchPokemonByGeneration(it.id) }
             },
+            enabled = selectedGen != null,
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Recuperar Pokémon")
@@ -91,38 +95,9 @@ fun PokemonScreen(viewModel: PokemonViewModel = viewModel(), modifier: Modifier 
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             items(pokemonList) { pokemon ->
-                PokemonItem(pokemon)
+                // TODO 6b: descomentar cuando el ViewModel ya publique la lista de Pokemon
+                //PokemonCard(pokemon)
             }
-        }
-    }
-}
-
-@Composable
-fun PokemonItem(pokemon: PokemonSpecies) {
-    Card(
-        elevation = CardDefaults.cardElevation(4.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFF5F5F5))
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(8.dp).fillMaxWidth()
-        ) {
-            // TODO 5: Construir la URL de la imagen
-            // 1. Obtener el ID desde la URL del pokemon (pokemon.url)
-            // 2. Usar: https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/{id}.png
-
-            val imageUrl = "" // <-- IMPLEMENTAR AQUÍ LOGICA
-
-            AsyncImage(
-                model = imageUrl,
-                contentDescription = pokemon.name,
-                modifier = Modifier.size(100.dp)
-            )
-
-            Text(
-                text = pokemon.name.uppercase(),
-                style = MaterialTheme.typography.bodyMedium
-            )
         }
     }
 }
