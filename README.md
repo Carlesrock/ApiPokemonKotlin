@@ -19,15 +19,19 @@ La app permite:
 
 El proyecto está construido utilizando las últimas prácticas recomendadas para el desarrollo educativo en Android:
 
-* **Lenguaje:** [Kotlin](https://kotlinlang.org/)
-* **UI:** [Jetpack Compose](https://developer.android.com/jetpack/compose) (Material Design 3)
+* **Lenguaje:** [Kotlin 2.5.0](https://kotlinlang.org/)
+* **Build:** [Android Gradle Plugin 9.5.3](https://developer.android.com/build) (`minSdk` 26, `compileSdk`/`targetSdk` 37)
+* **UI:** [Jetpack Compose](https://developer.android.com/jetpack/compose) (BOM `2026.12.00`) con Material Design 3 y Activity Compose 1.13.0.
 * **Arquitectura:** MVVM (Model-View-ViewModel) con gestión de estado (`UiState`).
+    * [Lifecycle 2.11.1](https://developer.android.com/jetpack/androidx/releases/lifecycle) - `lifecycle-viewmodel-compose`, `lifecycle-runtime-compose` y `lifecycle-viewmodel-navigation3`.
+* **Navegación:** [Navigation 3 (1.2.2)](https://developer.android.com/guide/navigation/navigation-3) - `navigation3-runtime` y `navigation3-ui`.
 * **Red (Networking):**
     * [Retrofit 3.0.0](https://square.github.io/retrofit/) - Cliente HTTP.
-    * [Gson](https://github.com/google/gson) - Convertidor de JSON.
+    * [kotlinx.serialization 1.13.0](https://github.com/Kotlin/kotlinx.serialization) - Serialización JSON (`kotlinx-serialization-json`) junto con el plugin de Kotlin y el convertidor oficial de Retrofit (`converter-kotlinx-serialization`).
 * **Imágenes:**
-    * [Coil 2.7.0](https://coil-kt.github.io/coil/) - Carga asíncrona de imágenes para Compose.
+    * [Coil 3.5.0](https://coil-kt.github.io/coil/) - Carga asíncrona de imágenes para Compose (`coil-compose` y `coil-network-okhttp`).
 * **Concurrencia:** Kotlin Coroutines & Flow.
+* **Testing:** JUnit 4.13.2, AndroidX JUnit 1.3.0, Espresso 3.7.0 y Compose UI Test.
 
 ## 🧩 Estructura del Proyecto
 
