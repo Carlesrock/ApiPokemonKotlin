@@ -38,12 +38,17 @@ El proyecto está construido utilizando las últimas prácticas recomendadas par
 El código sigue una estructura limpia para facilitar el mantenimiento:
 
 ```text
-com.example.pokepractice
-├── data/                  # Capa de Datos
-│   ├── network/           # Configuración de Retrofit (ApiService, Client)
-│   └── PokemonModels.kt   # Data classes (Modelos de respuesta API)
-├── ui/                    # Capa de UI (Presentación)
-│   ├── PokemonScreen.kt   # Composable principal con la UI
-│   ├── PokemonViewModel.kt# Lógica de negocio y llamadas asíncronas
-│   └── PokemonUiState.kt  # Estado de la pantalla (Loading, List, Error)
-└── MainActivity.kt        # Punto de entrada
+net.iessochoa.sergiocontreras.pcdealguien
+├── data/                          # Capa de Datos
+│   ├── PokeApiService.kt          # Interfaz Retrofit (endpoints de PokeApi)
+│   ├── RetrofitClient.kt          # Configuración de Retrofit (BASE_URL, builder)
+│   └── PokemonModels.kt           # Data classes (modelos de respuesta API)
+├── ui/                            # Capa de UI (Presentación)
+│   ├── components/
+│   │   └── DynamicSelectTextField.kt  # Menú desplegable para elegir la generación
+│   ├── theme/                     # Tema Material 3 (Color, Theme, Type)
+│   ├── PokemonScreen.kt           # Composable principal con la UI
+│   ├── PokemonViewModel.kt        # Lógica de negocio y llamadas asíncronas
+│   └── PokemonScreenUiState.kt    # Estado de la pantalla (Loading, List, Error)
+└── MainActivity.kt                # Punto de entrada
+```
