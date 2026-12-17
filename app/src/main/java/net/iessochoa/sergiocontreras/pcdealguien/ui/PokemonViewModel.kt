@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import net.iessochoa.sergiocontreras.pcdealguien.data.PokemonRepository
 
@@ -26,6 +27,12 @@ class PokemonViewModel : ViewModel() {
     fun fetchGenerations() {
         viewModelScope.launch {
             try {
+                val generations = repository.getGenerations()
+                _uiState.update { genera->
+                    genera.copy(
+                        generations = generations
+                    )
+                }
                 // TODO 6a: Pedir las generaciones y actualizar _uiState
                 //  1. val generations = repository.getGenerations()
                 //  2. Publicar la lista en _uiState (campo generations)
@@ -41,6 +48,10 @@ class PokemonViewModel : ViewModel() {
     fun fetchPokemonByGeneration(generationId: Int) {
         viewModelScope.launch {
             try {
+                val pokemons = repository.getPokemonByGeneration(generationId = generationId)
+                _uiState.update {
+                    state -> state.copy(pokemonList = pokemons)
+                }
                 // TODO 6b: Pedir los pokemon y actualizar _uiState
                 //  1. Indicar que estamos cargando
                 //  2. val pokemon = repository.getPokemonByGeneration(generationId)

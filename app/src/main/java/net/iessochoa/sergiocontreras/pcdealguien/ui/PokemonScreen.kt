@@ -96,7 +96,7 @@ fun PokemonScreen(viewModel: PokemonViewModel = viewModel(), modifier: Modifier 
         ) {
             items(pokemonList) { pokemon ->
                 // TODO 6b: descomentar cuando el ViewModel ya publique la lista de Pokemon
-                //PokemonCard(pokemon)
+                PokemonCard(pokemon)
             }
         }
     }

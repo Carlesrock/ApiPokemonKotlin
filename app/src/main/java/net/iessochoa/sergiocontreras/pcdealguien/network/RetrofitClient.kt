@@ -1,17 +1,25 @@
 package net.iessochoa.sergiocontreras.pcdealguien.network
 
-object RetrofitClient {
-    private const val BASE_URL = "https://pokeapi.co/api/v2/"
+import kotlinx.serialization.json.Json
+import okhttp3.MediaType.Companion.toMediaType
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
-    val service: PokeApiService by lazy {
-        // TODO 3: Implementar el builder de Retrofit
-        //  1. Retrofit.Builder().baseUrl(BASE_URL)
-        //  2. .addConverterFactory(...) para que Retrofit convierta el JSON con kotlinx.serialization:
-        //     Json { ignoreUnknownKeys = true }.asConverterFactory("application/json".toMediaType())
-        //     (ignoreUnknownKeys evita que falle por los muchos campos del JSON que no mapeamos)
-        //  3. .build().create(PokeApiService::class.java)
 
-        TODO("Devolver la implementación")
+
+    object RetrofitClient {
+        private const val BASE_URL = "https://pokeapi.co/api/v2/"
+
+        // El JSON de PokeApi trae muchos campos que no están en los DTO: que no falle por ellos
+        private val json = Json { ignoreUnknownKeys = true }
+
+        val service: PokeApiService by lazy {
+            Retrofit.Builder()
+                .baseUrl(BASE_URL)
+                .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
+                .build()
+                .create(PokeApiService::class.java)
+        }
     }
-}
+
 

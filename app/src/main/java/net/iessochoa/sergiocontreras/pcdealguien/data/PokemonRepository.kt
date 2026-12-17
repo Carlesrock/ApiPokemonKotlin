@@ -1,7 +1,9 @@
 package net.iessochoa.sergiocontreras.pcdealguien.data
 
+import android.R.attr.id
 import net.iessochoa.sergiocontreras.pcdealguien.model.Generation
 import net.iessochoa.sergiocontreras.pcdealguien.model.Pokemon
+import net.iessochoa.sergiocontreras.pcdealguien.network.RetrofitClient
 
 /*
  * El repositorio es el único que conoce de dónde vienen los datos (aquí, la red) y el que
@@ -19,13 +21,31 @@ class PokemonRepository {
     //  3. Devolver la List<Generation>
     //  Los errores (sin red, 404...) NO se capturan aquí: se dejan subir para que los trate el
     //  ViewModel con su try/catch.
-    suspend fun getGenerations(): List<Generation> =
-        TODO("TODO 5a: llamar a RetrofitClient.service y mapear a Generation")
+    suspend fun getGenerations(): List<Generation> =  RetrofitClient.service.getGenerations().results.map {
+        generate ->
+        val generationSplit = generate.url.split("/")
+        Generation(
+            id = generationSplit[generationSplit.size-2].toInt(),
+            name = generate.name
+        )
+    }
+        //DONE("TODO 5a: llamar a RetrofitClient.service y mapear a Generation")
 
     // TODO 5b: Traer los pokemon de una generación
     //  1. val response = RetrofitClient.service.getGeneration(generationId)
     //  2. Convertir cada elemento de "pokemon_species" con el mapper toPokemon() (TODO 4)
     //  3. Devolver la List<Pokemon>
     suspend fun getPokemonByGeneration(generationId: Int): List<Pokemon> =
-        TODO("TODO 5b: llamar a RetrofitClient.service y mapear a Pokemon")
+        RetrofitClient.service.getGeneration(generationId).pokemonSpecies.map { genera ->
+            val generationSplit = genera.url.split("/")
+            val pokemonid = generationSplit[generationSplit.size-2]
+
+            Pokemon(
+                name = genera.name,
+                imageUrl = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/$pokemonid.png"
+            )
+        }
+
+
+    //    TODO("TODO 5b: llamar a RetrofitClient.service y mapear a Pokemon")
 }

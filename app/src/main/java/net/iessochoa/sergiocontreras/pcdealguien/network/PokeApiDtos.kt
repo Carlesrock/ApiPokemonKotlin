@@ -1,7 +1,10 @@
 package net.iessochoa.sergiocontreras.pcdealguien.network
 
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import net.iessochoa.sergiocontreras.pcdealguien.model.Generation
 import net.iessochoa.sergiocontreras.pcdealguien.model.Pokemon
+import java.io.Serial
 
 /*
  * DTO vs modelo de dominio: dos clases distintas para dos cosas distintas.
@@ -29,27 +32,35 @@ import net.iessochoa.sergiocontreras.pcdealguien.model.Pokemon
 //  - Son DTOs: reflejan el JSON tal cual y solo viven en la capa network.
 
 // Respuesta de la llamada A
+@Serializable
 data class GenerationListResponse(
-    // TODO: Mapear el array "results" (una lista de GenerationSummary)
-    val count: Int = 0
+    // DONE: Mapear el array "results" (una lista de GenerationSummary)
+    val count: Int,
+    val results:List<GenerationSummary>
 )
 
 // Cada elemento de "results"
+@Serializable
 data class GenerationSummary(
     // TODO: Necesitamos el nombre y la url para luego sacar el ID
-    val name: String = ""
+    val name: String,
+    val url:String
 )
 
 // Respuesta de la llamada B
+@Serializable
 data class GenerationResponse(
     // TODO: Mapear el array "pokemon_species" (una lista de PokemonSpecies)
-    val id: Int = 0
+    val id: Int = 0,
+    @SerialName("pokemon_species") val pokemonSpecies: List<PokemonSpecies>
 )
 
 // Cada elemento de "pokemon_species"
+@Serializable
 data class PokemonSpecies(
     // TODO: Necesitamos el nombre y la url para luego sacar el ID
-    val name: String = ""
+    val name: String = "",
+    val url: String = ""
 )
 
 // TODO 4: Convertir los DTOs en modelos de dominio (model/)
